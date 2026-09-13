@@ -49,7 +49,6 @@ function Navbar({ search, setSearch }) {
             setHamClass("btnsAndSearch");
         }
     }
-
     return (
         <>
             <div className="navbar">
@@ -81,7 +80,7 @@ function Navbar({ search, setSearch }) {
                         :
                         (<>
                             <div className="box2">
-                                <div className="brandName2">
+                                <div className="brandName2" onClick={() => {navigate("/")}}>
                                     <img src="VegeCart.png" alt="VegeCart" className="navbar-logo" />
                                     <h1 className="name2">Market Price Checker</h1>
                                 </div>
