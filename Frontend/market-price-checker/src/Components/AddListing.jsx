@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import "../Css/Edit.css";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { handleError, handleSuccess } from "../Utils/toatMessage";
+
 const BASE_URL = import.meta.env.VITE_BASE_URL;
+
 function AddListing() {
     const navigate = useNavigate();
     const [itemData, setItemData] = useState({
@@ -36,27 +37,28 @@ function AddListing() {
             ...itemData,
             [name]: value
         });
-
     }
+
     const handleOnNewImage = (e) => {
         const file = e.target.files[0];
         if (file) {
             setNewImage(file);
 
-            const reader = new FileReader(); // file reader object create
+            const reader = new FileReader();
             reader.onloadend = () => {
-                setPreviewImage(reader.result); // base64 string
+                setPreviewImage(reader.result);
             };
             reader.readAsDataURL(file);
         }
     }
+
     const handleOnSubmit = async (e) => {
         e.preventDefault();
         const { price, itemName } = itemData;
 
         const formData = new FormData();
         formData.append("price", price);
-        formData.append("itemName", itemName)
+        formData.append("itemName", itemName);
         if (newImage) {
             formData.append("image", newImage);
         }
@@ -71,10 +73,10 @@ function AddListing() {
             if (success) {
                 handleSuccess(message);
                 setTimeout(() => {
-                    navigate("/ShopkeeperWrapper", {replace: true});
-                },1000);
+                    navigate("/ShopkeeperWrapper", { replace: true });
+                }, 1000);
             }
-            else{
+            else {
                 handleError(message);
             }
         }
@@ -82,43 +84,75 @@ function AddListing() {
             console.log(error);
         }
     }
+
     return (
-        <>
-            <div className="editPage">
-                <div className="editTopBar">
-                    <h1>Add Item</h1>
-                </div>
-                <div className="editPart">
+        <div className="editPage">
+            <div className="editTopBar">
+                <h1>Add Item</h1>
+            </div>
+
+            <div className="editContainer">
+                <form onSubmit={handleOnSubmit} className="editCard">
                     <div className="editImagePart">
-                        {
-                            previewImage ?
-                                (
-                                    <img src={previewImage} alt="previewImage"></img>
-                                )
-                                :
-                                (
-                                    <div className="emptyImg">
-                                        <p>Image</p>
-                                    </div>
-                                )
-                        }
-                        <input className="item-Name" type="text" placeholder="Enter Item Name ..." name="itemName" value={itemData.itemName} onChange={handleOnChange} />
+                        <div className="previewContainer">
+                            {previewImage ? (
+                                <img src={previewImage} alt="previewImage" className="previewImg" />
+                            ) : (
+                                <div className="emptyImg">
+                                    <i className="fa-solid fa-image emptyIcon"></i>
+                                    <p>Image Preview</p>
+                                </div>
+                            )}
+                        </div>
                     </div>
+
                     <div className="priceEditPart">
-                        <form onSubmit={handleOnSubmit} className="form">
-                            <h1>Current Price</h1>
+                        <div className="inputGroup">
+                            <label className="fieldLabel">Item Name</label>
+                            <input 
+                                className="item-Name" 
+                                type="text" 
+                                placeholder="Enter Item Name..." 
+                                name="itemName" 
+                                value={itemData.itemName} 
+                                onChange={handleOnChange} 
+                                required
+                            />
+                        </div>
+
+                        <div className="inputGroup">
+                            <label className="fieldLabel">Current Price</label>
                             <div className="editInputBox">
                                 <i className="fa-solid fa-indian-rupee-sign"></i>
-                                <input type="text" className="editInput" name="price" value={itemData.price} onChange={handleOnChange} />
+                                <input 
+                                    type="number" 
+                                    className="editInput" 
+                                    name="price" 
+                                    value={itemData.price} 
+                                    onChange={handleOnChange} 
+                                    required
+                                />
                             </div>
-                            <h1 className="uploadImage">Upload Image</h1>
-                            <input type="file" className="fileUploadInput" name="image" onChange={handleOnNewImage} />
-                            <button type="submit" className="editButton">Add Item</button>
-                        </form>
+                        </div>
+
+                        <div className="inputGroup">
+                            <label className="fieldLabel">Upload Image</label>
+                            <input 
+                                type="file" 
+                                className="fileUploadInput" 
+                                name="image" 
+                                accept="image/*"
+                                onChange={handleOnNewImage} 
+                            />
+                        </div>
+
+                        <button type="submit" className="editButton">
+                            <i className="fa-solid fa-plus"></i> Add Item
+                        </button>
                     </div>
-                </div>
+                </form>
             </div>
-        </>
+        </div>
     );
 }
 

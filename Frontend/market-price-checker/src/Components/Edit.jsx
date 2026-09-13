@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import "../Css/Edit.css";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { handleError, handleSuccess } from "../Utils/toatMessage";

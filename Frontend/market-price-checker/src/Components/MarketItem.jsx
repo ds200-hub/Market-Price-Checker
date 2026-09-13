@@ -1,5 +1,4 @@
 import { useContext, useEffect, useState } from "react";
-import "../Css/MarketItem.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { roleContext } from "./ShopkeeperWrapper";
@@ -13,34 +12,29 @@ function MarketItem({ search }) {
     const [marketItem, setMarketItem] = useState([]);
 
     useEffect(() => {
-
         const verifyCookie = async () => {
             try {
-
                 if (arole == "shopkeeper") {
-
                     const { data } = await axios.post(`${BASE_URL}/Verify`, {}, { withCredentials: true });
-
-                    const { status, message } = data;
+                    const { status } = data;
                     if (!status) {
                         navigate("/Login");
                     }
                 }
                 const res = await axios.get(`${BASE_URL}/marketItems`, { withCredentials: true });
                 setMarketItem(res.data.data);
-            }
-            catch (error) {
+            } catch (error) {
                 console.error(error);
             }
-        }
+        };
 
         verifyCookie();
-
     }, [arole]);
 
     const handleOnEdit = (item) => {
         navigate(`/marketItems/EditPrice/${item._id}`);
-    }
+    };
+
     const handleOnDelete = async (item) => {
         try {
             const deleteRes = await axios.delete(`${BASE_URL}/marketItems/deleteItem/${item._id}`);
@@ -52,101 +46,101 @@ function MarketItem({ search }) {
                         return oldItem._id !== id;
                     })
                 );
-            }
-            else {
+            } else {
                 handleError(message);
             }
-        }
-        catch (error) {
+        } catch (error) {
             console.log(error);
         }
-    }
+    };
+
     const filterItem = marketItem.filter((item) => {
         return item.itemName.toLowerCase().includes((search || "").toLowerCase());
     });
+
     const handleOnTrend = (item) => {
         navigate(`/marketItems/trendAnalyze/${item._id}`);
-    }
+    };
+
     return (
-        <>
-            <div className="contentBody">
+        <div className="contentBody">
+            {filterItem.length === 0 && (
+                <div className="warningDiv">
+                    <i className="fa-solid fa-basket-shopping warningIcon"></i>
+                    <p className="warningPara">No items found matching your search.</p>
+                </div>
+            )}
 
-                {filterItem.length === 0 && (
-                    <div className="warningDiv">
-                        <p className="warningPara">Item Not Found</p>
-                    </div>
-                )}
-
+            <div className="itemGrid">
                 {filterItem.map((item) => (
-
                     <div className="itemCard" key={item._id}>
                         <div className="leftSectionCard">
-                            <img src={item.imageUrl} loading="lazy" alt="tomato image" className="Img" />
+                            <img src={item.imageUrl} loading="lazy" alt={item.itemName} className="Img" />
                         </div>
+
                         <div className="centerSectionCard">
                             <h1 className="itemName">{item.itemName}</h1>
-                            <p className="infoPart"><span>Analyze Trend</span><i className="fa-solid fa-chart-line trend" onClick={() => { handleOnTrend(item) }}></i></p>
-                            <p className="infoPart">Updated 10 min ago</p>
+                            
+                            <button className="trendBtn" onClick={() => handleOnTrend(item)}>
+                                <span>Analyze Trend</span>
+                                <i className="fa-solid fa-chart-line trend"></i>
+                            </button>
                         </div>
+
                         <div className="rightSectionCard">
-                            {
-                                arole === "shopkeeper" ?
-                                    (
-                                        <div className="priceSectionShopkeeper">
-                                            <p className="price"><b>₹{item.price}</b>/Kg</p>
-                                            <i className="fa-solid fa-pen-to-square edit" onClick={() => handleOnEdit(item)}></i>
-                                        </div>
-                                    )
-                                    :
-                                    (
-                                        <div className="priceSection">
-                                            <p className="price"><b>₹{item.price}</b>/Kg</p>
-                                        </div>
-                                    )
-                            }
+                            {arole === "shopkeeper" ? (
+                                <div className="priceSectionShopkeeper">
+                                    <p className="price">
+                                        <span className="currency">₹</span>
+                                        <b>{item.price}</b>
+                                        <span className="unit">/Kg</span>
+                                    </p>
+                                    <button 
+                                        className="actionBtn editBtn" 
+                                        title="Edit Price" 
+                                        onClick={() => handleOnEdit(item)}
+                                    >
+                                        <i className="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="priceSection">
+                                    <p className="price">
+                                        <span className="currency">₹</span>
+                                        <b>{item.price}</b>
+                                        <span className="unit">/Kg</span>
+                                    </p>
+                                </div>
+                            )}
 
                             <div className="iconSection">
-                                {
-                                    item.price >= item.previousPrice ?
-                                        (
-                                            <div className="iconBoxRed">
-                                                <div className="leftIcon">
-                                                    <i className="fa-solid fa-angle-up iconRed"></i>
-                                                </div>
-                                                <div className="rightIcon">
-                                                    <i className="fa-solid fa-caret-up iconRed"></i>
-                                                </div>
-                                            </div>
-                                        )
+                                {item.price >= item.previousPrice ? (
+                                    <div className="trendBadge trendUp" title="Price Increased">
+                                        <i className="fa-solid fa-arrow-trend-up"></i>
+                                        <span>Up</span>
+                                    </div>
+                                ) : (
+                                    <div className="trendBadge trendDown" title="Price Decreased">
+                                        <i className="fa-solid fa-arrow-trend-down"></i>
+                                        <span>Down</span>
+                                    </div>
+                                )}
 
-                                        :
-
-                                        (
-                                            <div className="iconBoxGreen">
-                                                <div className="leftIcon">
-                                                    <i className="fa-solid fa-angle-down iconGreen"></i>
-                                                </div>
-                                                <div className="rightIcon">
-                                                    <i className="fa-solid fa-caret-down iconGreen"></i>
-                                                </div>
-                                            </div>
-                                        )
-                                }
-                                <i className={`fa-solid fa-trash-can ${arole === "shopkeeper" ? "deleteIcon" : "hideDeleteIcon"}`}
-                                    onClick={() => {
-                                        if (arole === "shopkeeper") {
-                                            handleOnDelete(item);
-                                        }
-                                    }
-                                    }></i>
+                                {arole === "shopkeeper" && (
+                                    <button 
+                                        className="actionBtn deleteBtn" 
+                                        title="Delete Item"
+                                        onClick={() => handleOnDelete(item)}
+                                    >
+                                        <i className="fa-solid fa-trash-can"></i>
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </div>
-                ))
-                }
-
+                ))}
             </div>
-        </>
+        </div>
     );
 }
 

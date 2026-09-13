@@ -1,32 +1,40 @@
 import { Line } from 'react-chartjs-2';
 import { useParams } from 'react-router-dom';
-
-import { CategoryScale, Chart, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend, Filler } from 'chart.js';
-import { useEffect } from 'react';
+import { 
+  CategoryScale, 
+  Chart, 
+  LinearScale, 
+  LineController, 
+  LineElement, 
+  PointElement, 
+  Tooltip, 
+  Legend, 
+  Filler 
+} from 'chart.js';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useState } from 'react';
+
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 Chart.register([LineElement, CategoryScale, LinearScale, PointElement, LineController, Tooltip, Legend, Filler]);
 
 const LineChart = () => {
   const [priceHistory, setPriceHistory] = useState([]);
-  const [name, setName] = useState();
+  const [name, setName] = useState("");
   const { id } = useParams();
+
   useEffect(() => {
     const fetchData = async () => {
       try {
         const graphData = await axios.get(`${BASE_URL}/marketItems/trendAnalyze/${id}`);
         setPriceHistory(graphData.data.priceData);
         setName(graphData.data.itemName);
-      }
-      catch (error) {
+      } catch (error) {
         console.log(error);
       }
-    }
+    };
     fetchData();
   }, [id]);
-
 
   const data = {
     labels: priceHistory.map((data) =>
@@ -34,27 +42,69 @@ const LineChart = () => {
     ),
     datasets: [
       {
-        label: 'Price',
+        label: 'Price (₹)',
         data: priceHistory.map((data) => data.price),
-        lineTension: 0,
-        fill: false,
-        backgroundColor: '#9F7AEA',
-        borderColor: '#9F7AEA',
-        pointBorderColor: '#B57295',
-        pointBackgroundColor: '#fff',
-        pointBorderWidth: 1,
-        pointHoverRadius: 5,
-        pointHoverBackgroundColor: '#D6BCFA',
-        pointHoverBorderColor: '#D6BCFA',
-        pointRadius: 3,
+        lineTension: 0.35,
+        fill: true,
+        backgroundColor: 'rgba(46, 125, 50, 0.12)',
+        borderColor: '#2e7d32',
+        pointBorderColor: '#1b5e20',
+        pointBackgroundColor: '#ffffff',
+        pointBorderWidth: 2,
+        pointHoverRadius: 6,
+        pointHoverBackgroundColor: '#2e7d32',
+        pointHoverBorderColor: '#ffffff',
+        pointRadius: 4,
       },
     ],
   };
 
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        backgroundColor: '#1b5e20',
+        padding: 10,
+        cornerRadius: 8,
+      }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: false
+        },
+        ticks: { 
+          font: { size: 10, family: 'system-ui' },
+          color: '#6b7280'
+        }
+      },
+      y: {
+        grid: {
+          color: '#f3f4f6'
+        },
+        ticks: { 
+          font: { size: 10, family: 'system-ui' },
+          color: '#6b7280'
+        }
+      }
+    }
+  };
+
   return (
-    <div>
-      <h1 className='chartHeading' style={{ color: '#805AD5' }}>{name} Price Chart</h1>
-      <Line data={data}/>
+    <div className="chartWrapper">
+      <div className="chartTitleRow">
+        <h1 className="chartHeading">{name ? `${name} Price Chart` : "Price Chart"}</h1>
+        <div className="legendBadge">
+          <span className="dot"></span> Price (₹)
+        </div>
+      </div>
+      <div className="canvasBox">
+        <Line data={data} options={options} />
+      </div>
     </div>
   );
 };

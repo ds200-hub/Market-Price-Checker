@@ -1,4 +1,3 @@
-import "../Css/Navbar.css"
 const BASE_URL = import.meta.env.VITE_BASE_URL;
 import axios from "axios";
 import { useContext, useEffect, useState } from "react";
@@ -10,8 +9,6 @@ function Navbar({ search, setSearch }) {
     const [hamclass, setHamClass] = useState("btnsAndSearch");
     const navigate = useNavigate();
     const { arole, setarole } = useContext(roleContext);
-
-
 
     useEffect(() => {
         const verifyRole = async () => {
@@ -51,7 +48,6 @@ function Navbar({ search, setSearch }) {
         else if (hamclass === "btnsAndSearch2") {
             setHamClass("btnsAndSearch");
         }
-
     }
 
     return (
@@ -62,15 +58,16 @@ function Navbar({ search, setSearch }) {
 
                         (<>
                             <div className="brandName">
+                                <img src="VegeCart.png" alt="VegeCart" className="navbar-logo" />
                                 <h1 className="name">Market Price Checker</h1>
                             </div>
 
-                            <div className="ShopkeeperSearchSection" id="ShopkeeperSearchSection" >
+                            <div className="ShopkeeperSearchSection" id="ShopkeeperSearchSection">
                                 <button className="addVege" onClick={handleOnClick}>
                                     <i className="fa-solid fa-circle-plus addIcon"></i>
-                                    <h2 className="add">Add</h2>
+                                    <span className="add">Add</span>
                                 </button>
-                                <div className="searchOuter" >
+                                <div className="searchOuter">
                                     <i className="fa-solid fa-magnifying-glass searchLogo"></i>
                                     <input type="text" placeholder="Search Item..." className="searchInput" value={search} onChange={handleOnChange} />
                                 </div>
@@ -85,11 +82,12 @@ function Navbar({ search, setSearch }) {
                         (<>
                             <div className="box2">
                                 <div className="brandName2">
+                                    <img src="VegeCart.png" alt="VegeCart" className="navbar-logo" />
                                     <h1 className="name2">Market Price Checker</h1>
                                 </div>
 
-                                <div className="searchSection2" >
-                                    <div className="searchOuter2" >
+                                <div className="searchSection2">
+                                    <div className="searchOuter2">
                                         <i className="fa-solid fa-magnifying-glass searchLogo"></i>
                                         <input type="text" placeholder="Search Item..." className="searchInput" value={search} onChange={handleOnChange} />
                                     </div>
@@ -109,7 +107,7 @@ function Navbar({ search, setSearch }) {
                             <div className="secondBox">
                                 <button className="addVegeRes" onClick={handleOnClick}>
                                     <i className="fa-solid fa-circle-plus addIcon"></i>
-                                    <h2 className="add">Add</h2>
+                                    <span className="add">Add</span>
                                 </button>
                                 <div className="logoutRes">
                                     <button className="logoutbtn" onClick={removeCookie}>Logout</button>
@@ -117,12 +115,11 @@ function Navbar({ search, setSearch }) {
                             </div>
                         </div>
                         <div className="crossIcon">
-                            <i className="fa-solid fa-circle-xmark"  onClick={handleHamburgerClick}></i>
+                            <i className="fa-solid fa-circle-xmark" onClick={handleHamburgerClick}></i>
                         </div>
                     </div>
                 )}
             </div>
-
         </>
     );
 }
