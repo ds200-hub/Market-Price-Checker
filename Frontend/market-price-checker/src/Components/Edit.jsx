@@ -20,7 +20,7 @@ function Edit() {
                 const verifyRes = await axios.post(`${BASE_URL}/Verify`, {}, { withCredentials: true });
                 const { status } = verifyRes.data;
                 if (!status) {
-                    navigate("/Login");
+                    navigate("/login", { replace: true });
                 }
 
 

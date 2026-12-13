@@ -8,20 +8,21 @@ import AddListing from './Components/AddListing';
 import { ToastContainer } from 'react-toastify';
 import GraphWrapper from './PriceGraph/GraphWrapper';
 
-
 function App() {
   return (
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to='/login' replace></Navigate>}></Route>
+          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/ShopkeeperWrapper" element={<ShopkeeperWrapper />} />
+          <Route path="/marketItems/itemListing" element={<AddListing />} />
+          <Route path="/marketItems/EditPrice/:id" element={<Edit />} />
+          <Route path="/marketItems/trendAnalyze/:id" element={<GraphWrapper />} />
+          
+          {/* Catch-all route hamesha sabse niche hona chahiye */}
           <Route path="*" element={<Navigate to="/login" replace />} />
-          <Route path="/Login" element={<Login ></Login>}></Route>
-          <Route path="/Signup" element={<Signup ></Signup>}></Route>
-          <Route path="/ShopkeeperWrapper" element={<ShopkeeperWrapper></ShopkeeperWrapper>}></Route>
-          <Route path="/marketItems/itemListing" element={<AddListing></AddListing>}></Route>
-          <Route path="/marketItems/EditPrice/:id" element={<Edit></Edit>}></Route>
-          <Route path="/marketItems/trendAnalyze/:id" element={<GraphWrapper></GraphWrapper>}></Route>
         </Routes>
       </BrowserRouter>
       <ToastContainer className="custom-toast-container" />

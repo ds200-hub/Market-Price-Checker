@@ -18,7 +18,7 @@ function MarketItem({ search }) {
                     const { data } = await axios.post(`${BASE_URL}/Verify`, {}, { withCredentials: true });
                     const { status } = data;
                     if (!status) {
-                        navigate("/Login");
+                        navigate("/login", { replace: true });
                     }
                 }
                 const res = await axios.get(`${BASE_URL}/marketItems`, { withCredentials: true });
@@ -59,7 +59,7 @@ function MarketItem({ search }) {
     });
 
     const handleOnTrend = (item) => {
-        navigate(`/marketItems/trendAnalyze/${item._id}`);
+        navigate(`/marketItems/trendAnalyze/${item._id}`, { replace: true });
     };
 
     return (

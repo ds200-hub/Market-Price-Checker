@@ -26,7 +26,7 @@ function Navbar({ search, setSearch }) {
             const { message } = logoutRes.data;
             handleSuccess(message);
             setTimeout(() => {
-                navigate("/Login");
+                navigate("/login", { replace: true });
             }, 1000);
         }
         catch (error) {
@@ -80,7 +80,7 @@ function Navbar({ search, setSearch }) {
                         :
                         (<>
                             <div className="box2">
-                                <div className="brandName2" onClick={() => {navigate("/")}}>
+                                <div className="brandName2" onClick={() => { navigate("/login", { replace: true }); }}>
                                     <img src="VegeCart.png" alt="VegeCart" className="navbar-logo" />
                                     <h1 className="name2">Market Price Checker</h1>
                                 </div>

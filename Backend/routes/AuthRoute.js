@@ -19,5 +19,6 @@ router.get("/marketItems/trendAnalyze/:id", PlotGraph);
 router.post("/marketItems/addItemListing",upload.single('image'), addItemListing);
 router.get("/marketItems/EditPrice/:id", Edit);
 router.put("/marketItems/EditPrice/item-price-update/:id", upload.single('image'), itemUpdate);
-router.delete("/marketItems/deleteItem/:id", deleteItem )
-module.exports = router;
+router.delete("/marketItems/deleteItem/:id", deleteItem );
+
+module.exports = router;   
